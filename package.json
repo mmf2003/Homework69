@@ -1,0 +1,24 @@
+{
+    "name": "homework69",
+    "version": "1.0.0",
+    "description": "Mongo Shell CRUD, Aggregation, Indexes and Query Performance",
+    "type": "module",
+    "scripts": {
+        "docker:up": "docker compose up -d",
+        "docker:down": "docker compose down",
+        "docker:logs": "docker compose logs -f",
+        "docker:status": "docker compose ps"
+    },
+    "keywords": [
+        "mongodb",
+        "mongosh",
+        "crud",
+        "aggregation",
+        "indexes",
+        "benchmark",
+        "docker"
+    ],
+    "author": "Alexandr",
+    "license": "MIT",
+    "private": true
+}
