@@ -12,7 +12,8 @@
         "mongo:ping": "docker compose exec mongodb mongosh --quiet --eval \"db.adminCommand('ping')\"",
         "mongo:version": "docker compose exec mongodb mongosh --version",
         "db:init": "docker compose exec -T mongodb mongosh --quiet --file /scripts/01-init-database.js",
-        "db:crud": "docker compose exec -T mongodb mongosh --quiet --file /scripts/02-crud-operations.js"
+        "db:crud": "docker compose exec -T mongodb mongosh --quiet --file /scripts/02-crud-operations.js",
+        "db:aggregation": "docker compose exec -T mongodb mongosh --quiet --file /scripts/03-aggregation.js"
     },
     "keywords": [
         "mongodb",
