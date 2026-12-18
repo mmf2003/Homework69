@@ -11,12 +11,16 @@
         "mongo:shell": "docker compose exec mongodb mongosh studentDB",
         "mongo:ping": "docker compose exec mongodb mongosh --quiet --eval \"db.adminCommand('ping')\"",
         "mongo:version": "docker compose exec mongodb mongosh --version",
+        "db:reset": "docker compose exec -T mongodb mongosh --quiet --file /scripts/00-reset-database.js",
         "db:init": "docker compose exec -T mongodb mongosh --quiet --file /scripts/01-init-database.js",
         "db:crud": "docker compose exec -T mongodb mongosh --quiet --file /scripts/02-crud-operations.js",
         "db:aggregation": "docker compose exec -T mongodb mongosh --quiet --file /scripts/03-aggregation.js",
         "db:indexes": "docker compose exec -T mongodb mongosh --quiet --file /scripts/04-indexes.js",
         "db:explain": "docker compose exec -T mongodb mongosh --quiet --file /scripts/05-explain.js",
-        "db:benchmark": "docker compose exec -T mongodb mongosh --quiet --file /scripts/06-benchmark.js"
+        "db:benchmark": "docker compose exec -T mongodb mongosh --quiet --file /scripts/06-benchmark.js",
+        "db:status": "docker compose exec -T mongodb mongosh --quiet --file /scripts/07-database-status.js",
+        "db:all": "node scripts/run-all.js",
+        "db:all:benchmark": "node scripts/run-all.js --benchmark"
     },
     "keywords": [
         "mongodb",
