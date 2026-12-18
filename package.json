@@ -20,7 +20,11 @@
         "db:benchmark": "docker compose exec -T mongodb mongosh --quiet --file /scripts/06-benchmark.js",
         "db:status": "docker compose exec -T mongodb mongosh --quiet --file /scripts/07-database-status.js",
         "db:all": "node scripts/run-all.js",
-        "db:all:benchmark": "node scripts/run-all.js --benchmark"
+        "db:all:benchmark": "node scripts/run-all.js --benchmark",
+        "test": "npm run test:integration && npm run test:validation",
+        "test:integration": "docker compose exec -T mongodb mongosh --quiet --file /scripts/08-integration-tests.js",
+        "test:validation": "node --test tests/*.test.js",
+        "test:coverage": "node --test --experimental-test-coverage tests/*.test.js"
     },
     "keywords": [
         "mongodb",
