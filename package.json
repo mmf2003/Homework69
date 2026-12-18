@@ -13,7 +13,8 @@
         "mongo:version": "docker compose exec mongodb mongosh --version",
         "db:init": "docker compose exec -T mongodb mongosh --quiet --file /scripts/01-init-database.js",
         "db:crud": "docker compose exec -T mongodb mongosh --quiet --file /scripts/02-crud-operations.js",
-        "db:aggregation": "docker compose exec -T mongodb mongosh --quiet --file /scripts/03-aggregation.js"
+        "db:aggregation": "docker compose exec -T mongodb mongosh --quiet --file /scripts/03-aggregation.js",
+        "db:indexes": "docker compose exec -T mongodb mongosh --quiet --file /scripts/04-indexes.js"
     },
     "keywords": [
         "mongodb",
