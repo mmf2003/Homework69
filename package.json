@@ -10,7 +10,8 @@
         "docker:status": "docker compose ps",
         "mongo:shell": "docker compose exec mongodb mongosh studentDB",
         "mongo:ping": "docker compose exec mongodb mongosh --quiet --eval \"db.adminCommand('ping')\"",
-        "mongo:version": "docker compose exec mongodb mongosh --version"
+        "mongo:version": "docker compose exec mongodb mongosh --version",
+        "db:init": "docker compose exec -T mongodb mongosh --quiet --file /scripts/01-init-database.js"
     },
     "keywords": [
         "mongodb",
