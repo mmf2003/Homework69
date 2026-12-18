@@ -1,0 +1,46 @@
+name: homework69
+
+services:
+    mongodb:
+        image: mongo:8.0
+        container_name: homework69-mongodb
+
+        ports:
+            - "127.0.0.1:${MONGO_PORT:-27018}:27017"
+
+        environment:
+            MONGO_INITDB_DATABASE: ${MONGO_DATABASE:-studentDB}
+
+        volumes:
+            - mongodb_data:/data/db
+            - ./scripts:/scripts:ro
+
+        healthcheck:
+            test:
+                - CMD
+                - mongosh
+                - --quiet
+                - --eval
+                - "db.adminCommand('ping')"
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 20s
+
+        restart: unless-stopped
+
+        logging:
+            driver: json-file
+            options:
+                max-size: "10m"
+                max-file: "3"
+
+        networks:
+            - homework69-network
+
+volumes:
+    mongodb_data:
+
+networks:
+    homework69-network:
+        driver: bridge

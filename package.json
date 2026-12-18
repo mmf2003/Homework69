@@ -7,7 +7,10 @@
         "docker:up": "docker compose up -d",
         "docker:down": "docker compose down",
         "docker:logs": "docker compose logs -f",
-        "docker:status": "docker compose ps"
+        "docker:status": "docker compose ps",
+        "mongo:shell": "docker compose exec mongodb mongosh studentDB",
+        "mongo:ping": "docker compose exec mongodb mongosh --quiet --eval \"db.adminCommand('ping')\"",
+        "mongo:version": "docker compose exec mongodb mongosh --version"
     },
     "keywords": [
         "mongodb",
